@@ -140,7 +140,7 @@ CellDEEP.Kmean <- function(dataset, n_cells= 10, nstart=100, assay_name="RNA",
 
                   #increase counters
                   counter = counter + 1
-                  meta_data <- append(meta_data, paste(y,"_",counter)) # New cell name
+                  meta_data <- append(meta_data, paste(x, z, y, counter, sep = "_")) # New cell name
                   sample_id <- append(sample_id, paste(y))
                   group_id <- append(group_id, paste(x))
                   cluster_id <- append(cluster_id,paste(z))
@@ -167,7 +167,7 @@ CellDEEP.Kmean <- function(dataset, n_cells= 10, nstart=100, assay_name="RNA",
 
   #Create Seurat object
   row.names(pseudo_cell_mtx) <- dataset[[assay_name]]$counts@Dimnames[[1]]
-  colnames(pseudo_cell_mtx) <- meta_data
+  colnames(pseudo_cell_mtx) <- make.unique(meta_data)
   pseudo_cell_seurat <- Seurat::CreateSeuratObject(counts = pseudo_cell_mtx)
   pseudo_cell_seurat$group_id <- group_id
   pseudo_cell_seurat$sample_id <- sample_id
@@ -320,7 +320,7 @@ CellDEEP.Random <- function(dataset, n_cells= 10, assay_name="RNA",
                 counter = counter + 1
                 cluster_counter= cluster_counter+1
 
-                meta_data <- append(meta_data, paste(y,"_",counter)) # New cell name
+                meta_data <- append(meta_data, paste(x, z, y, counter, sep = "_")) # New cell name
                 sample_id <- append(sample_id, paste(y))
                 group_id <- append(group_id, paste(x))
                 cluster_id <- append(cluster_id,paste(z))
@@ -342,7 +342,7 @@ CellDEEP.Random <- function(dataset, n_cells= 10, assay_name="RNA",
 
   #Create Seurat object
   row.names(pseudo_cell_mtx) <- dataset[[assay_name]]$counts@Dimnames[[1]]
-  colnames(pseudo_cell_mtx) <- meta_data
+  colnames(pseudo_cell_mtx) <- make.unique(meta_data)
   pseudo_cell_seurat <- CreateSeuratObject(counts = pseudo_cell_mtx)
   pseudo_cell_seurat$group_id <- group_id
   pseudo_cell_seurat$sample_id <- sample_id
