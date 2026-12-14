@@ -27,6 +27,12 @@ Single-cell RNA sequencing (scRNA-seq) allows us to explore gene expression at a
 Check our paper for details: https://gla-my.sharepoint.com/:w:/g/personal/domenico_somma_glasgow_ac_uk/IQClckLR7tE6SLF5Raw7J39PAWbMgDQf-qdc73jdZYNDUHE?e=j0le0G
 
 ## Installation
+
+The package can be installed through CRAN:
+``` {r}
+install.packages("CellDEEP")
+```
+
 You can install the development version of CellDEEP via github:
 
 ``` {r,eval=FALSE}

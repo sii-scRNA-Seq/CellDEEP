@@ -29,9 +29,13 @@ The package can be installed through CRAN:
 
 ``` r
 install.packages("CellDEEP")
+#> Installing package into '/private/var/folders/tw/sh213yt55_90rr9d90mxg9fc0000gn/T/Rtmp6XmHzW/temp_libpathd51a1eea1305'
+#> (as 'lib' is unspecified)
+#> installing the source package 'CellDEEP'
 ```
 
 You can install the development version of CellDEEP via github:
+
 ``` r
 devtools::install_github("sii-scRNA-Seq/CellDEEP")
 ```
@@ -207,6 +211,7 @@ For version 1.0.1:
 3. Change “pool_way” to cell_selection  
 4. Vignette easy to access/read  
 5. Change toy data to simulated data, will generate DE result now.  
+6. Adding assay name control, now accept different assay names.  
 
 For publish version(1.0.0):  
 Delete code used for experiment, keep only CellDEEP function code.  
