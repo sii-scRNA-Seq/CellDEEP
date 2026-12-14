@@ -124,6 +124,7 @@ For version 1.0.1:\
 3. Change "pool_way" to cell_selection \
 4. Vignette easy to access/read \
 5. Change toy data to simulated data, will generate DE result now. \
+6. Adding assay name control, now accept different assay names. \
 
 For publish version(1.0.0): \
 Delete code used for experiment, keep only CellDEEP function code. \

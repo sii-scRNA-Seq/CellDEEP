@@ -168,7 +168,7 @@ CellDEEP.Kmean <- function(dataset, n_cells= 10, nstart=100, assay_name="RNA",
   #Create Seurat object
   row.names(pseudo_cell_mtx) <- dataset[[assay_name]]$counts@Dimnames[[1]]
   colnames(pseudo_cell_mtx) <- make.unique(meta_data)
-  pseudo_cell_seurat <- Seurat::CreateSeuratObject(counts = pseudo_cell_mtx)
+  pseudo_cell_seurat <- Seurat::CreateSeuratObject(counts = pseudo_cell_mtx, assay = assay_name)
   pseudo_cell_seurat$group_id <- group_id
   pseudo_cell_seurat$sample_id <- sample_id
   pseudo_cell_seurat$cluster_id <- cluster_id
@@ -343,7 +343,7 @@ CellDEEP.Random <- function(dataset, n_cells= 10, assay_name="RNA",
   #Create Seurat object
   row.names(pseudo_cell_mtx) <- dataset[[assay_name]]$counts@Dimnames[[1]]
   colnames(pseudo_cell_mtx) <- make.unique(meta_data)
-  pseudo_cell_seurat <- CreateSeuratObject(counts = pseudo_cell_mtx)
+  pseudo_cell_seurat <- CreateSeuratObject(counts = pseudo_cell_mtx, assay = assay_name)
   pseudo_cell_seurat$group_id <- group_id
   pseudo_cell_seurat$sample_id <- sample_id
   pseudo_cell_seurat$cluster_id <- cluster_id
