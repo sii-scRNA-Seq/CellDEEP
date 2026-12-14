@@ -25,8 +25,13 @@ Check our paper for details:
 
 ## Installation
 
-You can install the development version of CellDEEP via github:
+The package can be installed through CRAN:
 
+``` r
+install.packages("CellDEEP")
+```
+
+You can install the development version of CellDEEP via github:
 ``` r
 devtools::install_github("sii-scRNA-Seq/CellDEEP")
 ```
